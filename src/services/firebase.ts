@@ -1,11 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth, initializeAuth } from "firebase/auth";
 import type { Auth } from "firebase/auth";
-// @ts-expect-error -- Firebase only exports this for React Native.
-import { getReactNativePersistence } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import {
+  getAuth,
+  getReactNativePersistence,
+  initializeAuth,
+} from "firebase/auth";
 import type { Firestore } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
 
 // Expo includes these public configuration values in the app bundle.
 const firebaseConfig = {
