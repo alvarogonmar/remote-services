@@ -54,3 +54,28 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## Firebase configuration
+
+Copy `.env.example` to `.env.local` and fill in the client configuration from
+Firebase Console > Project settings > Your apps. `.env.local` is ignored by Git.
+Restart Expo after changing environment variables.
+
+Import the shared Firebase app with:
+
+```ts
+import { app, auth, db } from "@/services/firebase";
+```
+
+`auth` is Firebase Authentication, with AsyncStorage session persistence on
+Android/iOS. Enable the sign-in providers you need in Firebase Console before
+signing in users. `db` is Cloud Firestore;
+create the Firestore database in Firebase Console before using it.
+
+`EXPO_PUBLIC_` values are included in the app bundle. Do not store service account
+credentials, private keys, or Firebase Admin credentials in these variables.
+Protect data with Firebase Security Rules and restrict the API key to the
+Firebase APIs you use.
+
+The shared module does not initialize the web Analytics SDK because it is not
+supported on React Native. The optional Analytics `measurementId` is omitted.
